@@ -69,6 +69,7 @@ See `THIRD_PARTY_NOTICES.md` for source license notes.
   https://papers.neurips.cc/paper_files/paper/2024/hash/3fe2a777282299ecb4f9e7ebb531f0ab-Abstract-Conference.html
   
 - Chen C, Li L, Beetz M, Banerjee A, Gupta R, Grau V. "Large Language Model-Informed ECG Dual Attention Network for Heart Failure Risk Prediction." IEEE Transactions on Big Data, vol. 11, no. 3, pp. 948–960, June 2025. https://doi.org/10.1109/TBDATA.2025.3536922
+https://arxiv.org/abs/2403.10581
 
 ## Smoke Test
 
