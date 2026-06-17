@@ -17,6 +17,7 @@ directly into experiments.
 - `Torch_ECG_CPC.py` - ECG-CPC wrapper that depends on external checkpoints.
 - `Torch_Mamba1D.py` - Bidirectional Mamba-style ECG classifier.
 - `Torch_Medformer.py` - Multi-granularity patching Transformer classifier.
+- `Torch_ECG_DAN.py` - ECG Dual Attention Network with lead-wise and temporal attention for ECG classification.
 - `Hubert_ECG/` - HuBERT-ECG MIMIC-IV dataset and fine-tuning scripts.
 
 ## Architecture Sources
@@ -35,6 +36,8 @@ directly into experiments.
 
   - [`deepecgkit/models/mamba1d.py`](https://github.com/stevenah/deepecg-kit/blob/main/deepecgkit/models/mamba1d.py)
   - [`deepecgkit/models/medformer.py`](https://github.com/stevenah/deepecg-kit/blob/main/deepecgkit/models/medformer.py)
+- `Torch_ECG_DAN.py` is adapted from the ECG-DAN implementation in
+  [`cherise215/LLM-ECG-Dual-Attention`](https://github.com/cherise215/LLM-ECG-Dual-Attention/) [deprecated].
 
 See `THIRD_PARTY_NOTICES.md` for source license notes.
 
@@ -64,6 +67,9 @@ See `THIRD_PARTY_NOTICES.md` for source license notes.
   Multi-Granularity Patching Transformer for Medical Time-Series
   Classification." NeurIPS, 2024.
   https://papers.neurips.cc/paper_files/paper/2024/hash/3fe2a777282299ecb4f9e7ebb531f0ab-Abstract-Conference.html
+  
+- Chen C, Li L, Beetz M, Banerjee A, Gupta R, Grau V. "Large Language Model-Informed ECG Dual Attention Network for Heart Failure Risk Prediction." IEEE Transactions on Big Data, vol. 11, no. 3, pp. 948–960, June 2025. https://doi.org/10.1109/TBDATA.2025.3536922
+https://arxiv.org/abs/2403.10581
 
 ## Smoke Test
 
