@@ -12,10 +12,10 @@ def test_default_wang_architecture_and_output_shape():
     assert model[0].out_channels == 128
     assert model[0].kernel_size == (7,)
     assert model[0].stride == (1,)
-    assert not any(isinstance(layer, nn.MaxPool1d) for layer in model[:3])
+    assert not any(isinstance(model[index], nn.MaxPool1d) for index in range(3))
 
     assert len(model[3]) == len(model[4]) == len(model[5]) == 1
-    for stage in model[3:6]:
+    for stage in (model[3], model[4], model[5]):
         assert stage[0].conv1.kernel_size == (5,)
         assert stage[0].conv2.kernel_size == (3,)
 
