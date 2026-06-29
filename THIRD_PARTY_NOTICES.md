@@ -37,6 +37,23 @@ The source repository is licensed under the MIT License:
 
 - https://github.com/antonior92/ecg-age-prediction/blob/main/LICENSE
 
+## ECG PTB-XL Benchmarking
+
+Portions of the following file are adapted from ECG PTB-XL Benchmarking:
+
+- `Torch_ResNet1D_Wang.py`
+
+Pinned source file:
+
+- https://github.com/helme/ecg_ptbxl_benchmarking/blob/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/resnet1d.py
+
+The adapted classification head replaces the source's fastai dependency with
+equivalent PyTorch modules. ECG PTB-XL Benchmarking is licensed under the GNU
+General Public License, Version 3:
+
+- https://github.com/helme/ecg_ptbxl_benchmarking/blob/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/LICENSE
+- https://www.gnu.org/licenses/gpl-3.0.en.html
+
 ## PreOpNet
 
 Portions of the following file are adapted from PreOpNet:

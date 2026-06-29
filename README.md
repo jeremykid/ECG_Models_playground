@@ -7,6 +7,8 @@ directly into experiments.
 ## Model Files
 
 - `Torch_ResNet.py` - 1D ResNet variants, including feature-fusion support.
+- `Torch_ResNet1D_Wang.py` - Wang-style 1D ResNet with a pure-PyTorch
+  classification head.
 - `Torch_ViT1D.py` - 1D Vision Transformer variants.
 - `Torch_ConvNext.py` - ConvNeXt V2 adapted to 1D ECG signals.
 - `Torch_CNN_Transformer.py` - CNN front end with Transformer sequence blocks.
@@ -26,6 +28,9 @@ directly into experiments.
   [`comp-well-org/ESI/model/convnextv2.py`](https://github.com/comp-well-org/ESI/blob/main/model/convnextv2.py).
 - `Torch_ResNet.py` is adapted from
   [`antonior92/ecg-age-prediction/resnet.py`](https://github.com/antonior92/ecg-age-prediction/blob/main/resnet.py).
+- `Torch_ResNet1D_Wang.py` is adapted from the pinned
+  [`helme/ecg_ptbxl_benchmarking` implementation](https://github.com/helme/ecg_ptbxl_benchmarking/blob/cdbf4e66d7e57d9b6a2657b6024716212b8d0afa/code/models/resnet1d.py#L176).
+  Its fastai classification head was replaced with a pure-PyTorch equivalent.
 - `Torch_PreOpNet.py` is adapted from
   [`ecg-net/PreOpNet/models.py`](https://github.com/ecg-net/PreOpNet/blob/main/models.py).
 - `Torch_ECG_CPC.py` is adapted from
@@ -53,6 +58,10 @@ See `THIRD_PARTY_NOTICES.md` for source license notes.
   network-estimated electrocardiographic age as a mortality predictor." Nature
   Communications, 2021.
   https://www.nature.com/articles/s41467-021-25351-7
+- Strodthoff N, Wagner P, Schaeffter T, Samek W. "Deep Learning for ECG
+  Analysis: Benchmarks and Insights from PTB-XL." IEEE Journal of Biomedical
+  and Health Informatics, 2021.
+  https://doi.org/10.1109/JBHI.2020.3022989
 - Ouyang D, Theurer J, Stein N.R. et al. "Electrocardiographic Deep Learning
   for Predicting Post-Procedural Mortality." 2022.
   https://arxiv.org/abs/2205.03242
@@ -86,4 +95,16 @@ medformer = Medformer(input_channels=12, output_size=5, d_model=32, num_encoder_
 
 print(mamba(x).shape)
 print(medformer(x).shape)
+```
+
+The Wang-style ResNet can be instantiated without fastai:
+
+```python
+import torch
+
+from Torch_ResNet1D_Wang import resnet1d_wang
+
+model = resnet1d_wang(input_channels=12, num_classes=5)
+logits = model(torch.randn(2, 12, 5000))
+print(logits.shape)  # torch.Size([2, 5])
 ```
