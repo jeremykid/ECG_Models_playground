@@ -37,10 +37,15 @@ class LayerNorm(nn.Module):
         if self.data_format == "channels_last":
             return F.layer_norm(x, self.normalized_shape, self.weight, self.bias, self.eps)
         elif self.data_format == "channels_first":
+            # Normalize over the temporal axis (N, C, L) -> per (sample, channel).
+            # This deviates from canonical ConvNeXt (which normalizes over
+            # channels) but is required here: the trunk pools with x.mean(-1),
+            # so zeroing each channel's temporal mean at the stem and every
+            # downsample layer is what keeps the residual stream from
+            # accumulating a DC offset that swamps the input-dependent signal.
             mean = x.mean(-1, keepdim=True)
             std = x.std(-1, keepdim=True)
             x = (x - mean) / (std + self.eps)
-            # Note: No need to expand weight/bias as they are already broadcastable to the input shape
             return x * self.weight + self.bias
 
 class GRN(nn.Module):
